@@ -1,0 +1,19 @@
+Prompt 1 
+
+"Create a Python Playwright script using the sync_api. The script should run inside a function named scrape_ekantipur(). Launch Chromium in headless=False mode and add slow_mo=500 so the browser actions are visible. Initialize a results dictionary containing entertainment_news (list) and cartoon_of_the_day (dict). Set a default page timeout of 60 seconds and save the final results to output.json using ensure_ascii=False for Nepali text rendering."
+
+Prompt 2
+
+"Add logic to navigate to https://ekantipur.com
+ and click the मनोरञ्जन link using page.get_by_role('link', name='मनोरञ्जन'). Wait for article.normal elements to load. Extract the top 5 articles, and within each article get the title from h2 a, the image URL from div.image img, and the author from div.author if it exists. Use try/except inside the loop so missing fields don't break the script."
+
+Prompt 3 
+"Before extracting article content, call article.scroll_into_view_if_needed() to force lazy-loaded images to load. Continue using wait_until='domcontentloaded' when navigating to reduce ad-related delays. Add protection around scrolling and extraction using try/except so the loop continues even if one article fails."
+
+Prompt 4 
+
+"After scraping Entertainment, navigate back to the homepage using page.goto with wait_until='domcontentloaded'. Locate div.cartoon-section. Extract the cartoon image from div.cartoon-img img and get the caption text from p.cartoon-caption. Split the caption on a hyphen ('-') to separate title and author if available, and store them in cartoon_of_the_day."
+
+Prompt 5 
+
+"Add a top-level try/except around the entire scraping process. If an error occurs, print the error message and capture a screenshot named error_debug.png for debugging. Ensure the browser closes cleanly in a finally block. Save the final results dictionary to output.json with proper indentation."
